@@ -3,74 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Convite Especial</title>
+<title>Para Você 💖</title>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family: Arial, sans-serif;
-}
-
 body{
-    min-height:100vh;
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
     display:flex;
     justify-content:center;
     align-items:center;
-    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    height:100vh;
+    text-align:center;
+    color:#fff;
 }
 
 .container{
     width:90%;
-    max-width:420px;
-    background:white;
-    padding:30px 20px;
-    border-radius:20px;
-    box-shadow:0 10px 30px rgba(0,0,0,0.2);
-    text-align:center;
+    max-width:400px;
 }
 
-h1{
-    font-size:22px;
-    margin-bottom:15px;
-}
-
-p{
-    color:#444;
-}
-
-.buttons{
-    margin-top:30px;
-    position:relative;
-    height:150px;
-}
-
-/* BOTÕES */
 button{
-    position:absolute;
     padding:12px 20px;
+    margin:10px;
     border:none;
-    border-radius:12px;
-    font-size:16px;
+    border-radius:10px;
+    background:#fff;
+    color:#ff4b5c;
+    font-weight:bold;
     cursor:pointer;
-    transition:0.2s;
 }
 
-/* SIM */
-#yes{
-    background:#4CAF50;
-    color:white;
-    left:10%;
-    bottom:0;
-}
+.hidden{display:none;}
 
-/* NÃO (fixo, sem right/bottom) */
-#no{
-    background:#f44336;
-    color:white;
-    left:60%;
-    top:60%;
+.final{
+    font-size:26px;
+    line-height:1.5;
 }
 </style>
 </head>
@@ -78,74 +46,210 @@ button{
 <body>
 
 <div class="container">
-    <h1>Quer sair comigo? 💫</h1>
-    <p>Prometo um momento leve, divertido e especial.</p>
 
-    <div class="buttons" id="area">
-        <button id="yes">Sim 💖</button>
-        <button id="no">Não 😢</button>
-    </div>
+<!-- Música -->
+<iframe width="0" height="0" src="https://www.youtube.com/embed/2Vv-BfVoq4g?autoplay=1&loop=1&playlist=2Vv-BfVoq4g"></iframe>
+
+<!-- Tela 1 -->
+<div id="tela1">
+    <h1 id="welcome"></h1>
+    <button onclick="proxima('tela2')">OK</button>
+</div>
+
+<!-- Tela 2 -->
+<div id="tela2" class="hidden">
+    <h1>Choose your language</h1>
+    <button onclick="setLang('pt')">Português</button>
+    <button onclick="setLang('en')">English</button>
+    <button onclick="setLang('es')">Español</button>
+    <button onclick="setLang('fr')">Français</button>
+</div>
+
+<!-- Tela 3 -->
+<div id="tela3" class="hidden">
+    <h1 id="ready"></h1>
+    <button onclick="proxima('tela4')" id="yes"></button>
+    <button onclick="reiniciar()" id="no"></button>
+</div>
+
+<!-- Tela 4 -->
+<div id="tela4" class="hidden">
+    <h1 id="curso"></h1>
+    <button onclick="errado()">Enfermagem</button>
+    <button onclick="correto('tela5')">Farmácia</button>
+    <button onclick="errado()">Direito</button>
+    <button onclick="errado()">Administração</button>
+</div>
+
+<!-- Fases -->
+<div id="tela5" class="hidden">
+    <h1 id="q1"></h1>
+    <button onclick="correto('tela6')" id="certo1"></button>
+    <button onclick="errado()" id="errado1"></button>
+</div>
+
+<div id="tela6" class="hidden">
+    <h1 id="q2"></h1>
+    <button onclick="correto('tela7')" id="certo2"></button>
+    <button onclick="errado()" id="errado2"></button>
+</div>
+
+<div id="tela7" class="hidden">
+    <h1 id="q3"></h1>
+    <button onclick="correto('tela8')" id="certo3"></button>
+    <button onclick="errado()" id="errado3"></button>
+</div>
+
+<div id="tela8" class="hidden">
+    <h1 id="finalMsg"></h1>
+    <button onclick="proxima('pedido')" id="continue"></button>
+</div>
+
+<!-- Pedido -->
+<div id="pedido" class="hidden">
+    <h1 id="pedidoTxt" class="final"></h1>
+    <button onclick="aceitou()" id="sim"></button>
+    <button id="nao" onmouseover="fugir()"></button>
+    <p id="respostaFinal"></p>
+</div>
+
 </div>
 
 <script>
-const noBtn = document.getElementById("no");
-const yesBtn = document.getElementById("yes");
-const area = document.getElementById("area");
+let lang = "pt";
 
-function fugir(e){
-    e.preventDefault();
+const textos = {
+pt:{
+welcome:"Bem-vinda  💖",
+ready:"Está pronta?",
+yes:"Sim", no:"Não",
+curso:"Qual seu curso?",
+q1:"O que mais combina com você?",
+certo1:"Determinação", errado1:"Preguiça",
+q2:"O que você transmite?",
+certo2:"Luz ✨", errado2:"Caos",
+q3:"O que eu sinto por você?",
+certo3:"Algo especial 💖", errado3:"Nada",
+finalMsg:"Você chegou até aqui...",
+continue:"Continuar",
+pedido:`Desde o começo…<br><br>
+cada passo te trouxe até aqui.<br><br>
+E agora eu preciso te perguntar… 💖<br><br>
+Quer namorar comigo?`,
+sim:"SIM 💖", nao:"NÃO"
+},
 
-    const areaRect = area.getBoundingClientRect();
-    const btnWidth = noBtn.offsetWidth;
-    const btnHeight = noBtn.offsetHeight;
+en:{
+welcome:"Welcome Gene 💖",
+ready:"Are you ready?",
+yes:"Yes", no:"No",
+curso:"What is your course?",
+q1:"What describes you best?",
+certo1:"Determination", errado1:"Laziness",
+q2:"What do you bring?",
+certo2:"Light ✨", errado2:"Chaos",
+q3:"What do I feel for you?",
+certo3:"Something special 💖", errado3:"Nothing",
+finalMsg:"You made it here...",
+continue:"Continue",
+pedido:`From the beginning…<br><br>
+every step brought you here.<br><br>
+And now I need to ask you… 💖<br><br>
+Will you be my girlfriend?`,
+sim:"YES 💖", nao:"NO"
+},
 
-    const maxX = areaRect.width - btnWidth;
-    const maxY = areaRect.height - btnHeight;
+es:{
+welcome:"Bienvenida Gene 💖",
+ready:"¿Estás lista?",
+yes:"Sí", no:"No",
+curso:"¿Cuál es tu carrera?",
+q1:"¿Qué te define mejor?",
+certo1:"Determinación", errado1:"Pereza",
+q2:"¿Qué transmites?",
+certo2:"Luz ✨", errado2:"Caos",
+q3:"¿Qué siento por ti?",
+certo3:"Algo especial 💖", errado3:"Nada",
+finalMsg:"Llegaste hasta aquí...",
+continue:"Continuar",
+pedido:`Desde el principio…<br><br>
+cada paso te trajo hasta aquí.<br><br>
+Y ahora necesito preguntarte… 💖<br><br>
+¿Quieres ser mi novia?`,
+sim:"SÍ 💖", nao:"NO"
+},
 
-    const x = Math.random() * maxX;
-    const y = Math.random() * maxY;
+fr:{
+welcome:"Bienvenue Gene 💖",
+ready:"Es-tu prête?",
+yes:"Oui", no:"Non",
+curso:"Quel est ton cursus?",
+q1:"Qu'est-ce qui te décrit?",
+certo1:"Détermination", errado1:"Paresse",
+q2:"Que transmets-tu?",
+certo2:"Lumière ✨", errado2:"Chaos",
+q3:"Qu'est-ce que je ressens pour toi?",
+certo3:"Quelque chose de spécial 💖", errado3:"Rien",
+finalMsg:"Tu es arrivée ici...",
+continue:"Continuer",
+pedido:`Depuis le début…<br><br>
+chaque pas t’a menée ici.<br><br>
+Et maintenant je dois te demander… 💖<br><br>
+Veux-tu être ma copine ?`,
+sim:"OUI 💖", nao:"NON"
+}
+};
 
-    // remove conflito que fazia "crescer"
-    noBtn.style.right = "auto";
-    noBtn.style.bottom = "auto";
-
-    noBtn.style.left = x + "px";
-    noBtn.style.top = y + "px";
+function setLang(l){
+    lang = l;
+    aplicarTexto();
+    proxima('tela3');
 }
 
-// desktop
-noBtn.addEventListener("mouseenter", fugir);
+function aplicarTexto(){
+    let t = textos[lang];
+    document.getElementById("welcome").innerText = t.welcome;
+    document.getElementById("ready").innerText = t.ready;
+    document.getElementById("yes").innerText = t.yes;
+    document.getElementById("no").innerText = t.no;
+    document.getElementById("curso").innerText = t.curso;
+    document.getElementById("q1").innerText = t.q1;
+    document.getElementById("certo1").innerText = t.certo1;
+    document.getElementById("errado1").innerText = t.errado1;
+    document.getElementById("q2").innerText = t.q2;
+    document.getElementById("certo2").innerText = t.certo2;
+    document.getElementById("errado2").innerText = t.errado2;
+    document.getElementById("q3").innerText = t.q3;
+    document.getElementById("certo3").innerText = t.certo3;
+    document.getElementById("errado3").innerText = t.errado3;
+    document.getElementById("finalMsg").innerText = t.finalMsg;
+    document.getElementById("continue").innerText = t.continue;
+    document.getElementById("pedidoTxt").innerHTML = t.pedido;
+    document.getElementById("sim").innerText = t.sim;
+    document.getElementById("nao").innerText = t.nao;
+}
 
-// celular
-noBtn.addEventListener("touchstart", fugir);
+function proxima(id){
+    document.querySelectorAll('.container > div').forEach(el => el.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+}
 
-// segurança
-noBtn.addEventListener("click", fugir);
+function reiniciar(){ location.reload(); }
+function correto(p){ proxima(p); }
+function errado(){ alert("..."); }
 
-// botão SIM
-yesBtn.addEventListener("click", ()=>{
-    document.body.innerHTML = `
-    <div style="
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        height:100vh;
-        padding:20px;
-        text-align:center;
-        background:linear-gradient(135deg,#ff9a9e,#fad0c4);
-    ">
-        <div style="
-            background:white;
-            padding:30px;
-            border-radius:20px;
-            box-shadow:0 10px 30px rgba(0,0,0,0.2);
-        ">
-            <h1>Perfeito 🌹</h1>
-            <p>Então está combinado… vai ser especial.</p>
-        </div>
-    </div>
-    `;
-});
+function fugir(){
+    let btn = document.getElementById("nao");
+    btn.style.position = "absolute";
+    btn.style.top = Math.random()*80 + "%";
+    btn.style.left = Math.random()*80 + "%";
+}
+
+function aceitou(){
+    document.getElementById("respostaFinal").innerText = "💖";
+}
+
+aplicarTexto();
 </script>
 
 </body>
